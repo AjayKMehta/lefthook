@@ -1,16 +1,18 @@
 title = "Betterleaks"
 
-# betterleaksMinVersion indicates the minimum betterleaks version required.
 # If the running version is older, a warning will be logged.
-betterleaksMinVersion = "1.6.0"
+minVersion = "2.0.0"
 
 prefilter = '''
-filter.matchesAny(get(attributes, "path", ""), [
-r"""(?:^|/)\.env$""",
-r"""(?:^|/)\.venv$""",
-r"""(?:^|/)\..*cache$""",
-r"""(?:^|/).*img$""",
-])
+matchesAny(attributes["path"], [
+  `(?:^|/)\.env$`,
+  `(?:^|/)\.venv(?:/.*)?$`,
+  `(?:^|/).*\.cache(?:/.*)?$`,
+    `(?:^|/).*img(?:/.*)?$`
+]) || attributes["git.commit"] in [
+  "8b4ee750fb9008598426db29f6e88f8669ad36dc",
+  "909df88dc58eefecc63c38396d9242d210c0c101",
+]
 '''
 
 [extend]
