@@ -4,18 +4,25 @@
     "**/.git": true,
     "**/.svn": true,
     "**/.hg": true,
+    "**/.jj": true,
     "**/.DS_Store": true,
     "**/Thumbs.db": true
   },
   "fileVisibilityToggle.alsoToggleGitIgnoreExclusion": true,
+  "peacock.color": "#d97ba3",
   "workbench.colorCustomizations": {
     "activityBar.activeBackground": "#e4a3bf",
+    "activityBar.activeBorder": "#15202b",
     "activityBar.background": "#e4a3bf",
     "activityBar.foreground": "#15202b",
-    "activityBar.inactiveForeground": "#15202b99",
     "activityBarBadge.background": "#4a7b24",
     "activityBarBadge.foreground": "#e7e7e7",
+    "activityBarTop.activeBackground": "#e4a3bf",
+    "activityBarTop.activeBorder": "#15202b",
+    "activityBarTop.background": "#e4a3bf",
+    "activityBarTop.foreground": "#15202b",
     "commandCenter.border": "#15202b99",
+    "commandCenter.foreground": "#15202b",
     "editorGroup.border": "#e4a3bf",
     "panel.border": "#e4a3bf",
     "sash.hoverBorder": "#e4a3bf",
@@ -35,13 +42,6 @@
     "titleBar.border": "#d97ba3",
     "titleBar.inactiveBackground": "#d97ba399",
     "titleBar.inactiveForeground": "#15202b99",
-    "activityBar.activeBorder": "#15202b",
-    "activityBarTop.activeBackground": "#e4a3bf",
-    "activityBarTop.activeBorder": "#15202b",
-    "activityBarTop.background": "#e4a3bf",
-    "activityBarTop.foreground": "#15202b",
-    "activityBarTop.inactiveForeground": "#15202b99",
-    "commandCenter.foreground": "#15202b"
-  },
-  "peacock.color": "#d97ba3"
+    "statusBar.inactiveBackground": "#d97ba3"
+  }
 }
