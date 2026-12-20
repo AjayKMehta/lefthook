@@ -8,4 +8,8 @@ post-merge:
     - name: restore-nuget
       tags: [dotnet]
       glob: '**/packages.lock.json'
+      skip:
+            # Skip if dirty or autostash contains packages.lock.json
+            - run: git status --porcelain -- "**/packages.lock.json" | rg -q .
+            - run: git stash list -n 1 | rg -qi "autostash" && git stash show --name-only stash@{0} -- "**/packages.lock.json" | rg -q .
       run: dotnet restore --nologo --locked-mode --force
