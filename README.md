@@ -56,7 +56,7 @@ pre-commit:
 
 ### [post-merge](https://git-scm.com/docs/githooks#_post_merge)
 
-- [restore-nuget.yml](hooks/post-merge/restore-nuget.yml): Restore NuGet packages if any lock file changes.
+- [restore-nuget.yml](hooks/post-merge/restore-nuget.yml): Restore NuGet packages if any lock file changes, unless a lock file is dirty.
 - [uv-sync.yml](hooks/post-merge/uv-sync.yml): Run `uv sync` if `uv.lock` file changes.
 
 ### [pre-commit](https://git-scm.com/docs/githooks#_pre_commit)
@@ -65,9 +65,9 @@ pre-commit:
 - [format-csharp.yml](hooks/pre-commit/format-csharp.yml): This uses `dotnet format` to check formatting of staged C# files.
 - [lint-actions.yml](hooks/pre-commit/lint-actions.yml): This requires [actionlint](https://github.com/rhysd/actionlint) and [zizmor](https://github.com/zizmorcore/zizmor) to be installed.
 - [lint-docker.yml](hooks/pre-commit/lint-docker.yml): This requires [hadolint](https://github.com/hadolint/hadolint) to be installed.
-- [lint-json.yml](/hooks/pre-commit/lint-json.yml): This uses `npx` to run [jsonlint](https://github.com/prantlf/jsonlint)to lint JSON files.
+- [lint-json.yml](/hooks/pre-commit/lint-json.yml): This uses `npx` to run [jsonlint](https://github.com/prantlf/jsonlint) to lint JSON files.
 - [lint-markdown.yml](hooks/pre-commit/lint-markdown.yml): This uses `npx` to run [markdownlint-cli2](https://github.com/DavidAnson/markdownlint-cli2).
-- [format-r.yml](hooks/pre-commit/lint-r.yml): This requires [air](https://posit-dev.github.io/air/cli.html) to be installed.
+- [format-r.yml](hooks/pre-commit/format-r.yml): This requires [air](https://posit-dev.github.io/air/cli.html) to be installed.
 - [lint-r.yml](hooks/pre-commit/lint-r.yml): This requires [jarl](https://jarl.etiennebacher.com/) to be installed.
 - [run-lintr.yml](hooks/pre-commit/run-lintr.yml): This requires R and `lintr` R package to be installed.
 - [lint-toml.yml](hooks/pre-commit/lint-toml.yml): This requires [taplo](https://github.com/tamasfe/taplo) to be installed.
@@ -75,8 +75,8 @@ pre-commit:
 - [lint-yaml.yml](hooks/pre-commit/lint-yaml.yml): This requires [yamllint](https://yamllint.readthedocs.io/en/stable/index.html) to be installed.
 - [ruff.yml](hooks/pre-commit/ruff.yml): This requires [ruff](https://github.com/astral-sh/ruff) to be installed.
 - [uv-audit](hooks/pre-commit/uv-audit.yml): This calls `uv audit` on staged files.
-- [uv-lock](hooks/pre-commit/uv-lock.yml): This calls `uv lock --check` if any of `uv.lock`, `uv.toml` or `pyproject.tonl` are modified.
-- [detect-secrets.yml](hooks/pre-commit/detect-secrets.yml): This requires [betterleaks](https://betterleaks.com/) to be installed.
+- [uv-lock](hooks/pre-commit/uv-lock.yml): This calls `uv lock --check` if any of `uv.lock`, `uv.toml` or `pyproject.toml` are modified.
+- [detect-secrets.yml](hooks/pre-commit/detect-secrets.yml): This requires [betterleaks](https://betterleaks.com/) (v2.0+) to scan staged changes for secrets.
 
 ### [pre-push](https://git-scm.com/docs/githooks#_pre_push)
 
