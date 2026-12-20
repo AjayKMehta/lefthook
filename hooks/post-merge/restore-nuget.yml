@@ -12,7 +12,8 @@ post-merge:
             # Skip if dirty or autostash contains packages.lock.json
             - run: git status --porcelain -- "**/packages.lock.json" | rg -q .
             - run: |
-                for f in .git/MERGE_AUTOSTASH .git/rebase-merge/autostash .git/rebase-apply/autostash; do
+                git_dir=$(git rev-parse --git-dir)
+                for f in "$git_dir/PULL_AUTOSTASH" "$git_dir/MERGE_AUTOSTASH" "$git_dir/rebase-merge/autostash" "$git_dir/rebase-apply/autostash"; do
                   if [ -f "$f" ]; then
                     git show --name-only --pretty="" $(cat "$f") -- "**/packages.lock.json" | rg -q . && exit 0
                   fi
