@@ -9,14 +9,6 @@ post-merge:
       tags: [dotnet]
       glob: '**/packages.lock.json'
       skip:
-            # Skip if dirty or autostash contains packages.lock.json
+            # Skip if dirty packages.lock.json in worktree.
             - run: git status --porcelain -- "**/packages.lock.json" | rg -q .
-            - run: |
-                git_dir=$(git rev-parse --git-dir)
-                for f in "$git_dir/PULL_AUTOSTASH" "$git_dir/MERGE_AUTOSTASH" "$git_dir/rebase-merge/autostash" "$git_dir/rebase-apply/autostash"; do
-                  if [ -f "$f" ]; then
-                    git show --name-only --pretty="" $(cat "$f") -- "**/packages.lock.json" | rg -q . && exit 0
-                  fi
-                done
-                exit 1
       run: dotnet restore --nologo --locked-mode --force
