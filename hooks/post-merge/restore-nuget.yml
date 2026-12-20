@@ -11,5 +11,11 @@ post-merge:
       skip:
             # Skip if dirty or autostash contains packages.lock.json
             - run: git status --porcelain -- "**/packages.lock.json" | rg -q .
-            - run: git stash list -n 1 | rg -qi "autostash" && git stash show --name-only stash@{0} -- "**/packages.lock.json" | rg -q .
+            - run: |
+                for f in .git/MERGE_AUTOSTASH .git/rebase-merge/autostash .git/rebase-apply/autostash; do
+                  if [ -f "$f" ]; then
+                    git show --name-only --pretty="" $(cat "$f") -- "**/packages.lock.json" | rg -q . && exit 0
+                  fi
+                done
+                exit 1
       run: dotnet restore --nologo --locked-mode --force
